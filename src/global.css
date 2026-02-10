@@ -1,0 +1,103 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@font-face {
+  font-display: swap;
+  font-family: crimson-pro-light;
+  font-style: normal;
+  font-weight: 400;
+  src: url("assets/fonts/CrimsonPro-Light.ttf") format("woff");
+}
+
+@font-face {
+  font-display: swap;
+  font-family: crimson-pro-semibold;
+  font-style: normal;
+  font-weight: 400;
+  src: url("assets/fonts/CrimsonPro-SemiBold.ttf") format("woff");
+}
+
+@font-face {
+  font-display: swap;
+  font-family: crimson-pro-bold;
+  font-style: normal;
+  font-weight: 400;
+  src: url("assets/fonts/CrimsonPro-Bold.ttf") format("woff");
+}
+
+@theme inline {
+  --font-light: var(--light);
+  --font-semibold: var(--semibold);
+  --font-bold: var(--bold);
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+}
+
+:root {
+  --light: "crimson-pro-light";
+  --semibold: "crimson-pro-semibold";
+  --bold: "crimson-pro-bold";
+
+  --background: hsl(40 33% 98%);
+  --foreground: hsl(24 10% 10%);
+
+  --card: hsl(0 0% 100%);
+  --card-foreground: hsl(24 10% 10%);
+
+  --popover: hsl(0 0% 100%);
+  --popover-foreground: hsl(24 10% 10%);
+
+  --primary: hsl(24 60% 35%);
+  --primary-foreground: hsl(40 33% 98%);
+
+  --secondary: hsl(40 20% 92%);
+  --secondary-foreground: hsl(24 10% 10%);
+
+  --muted: hsl(40 20% 94%);
+  --muted-foreground: hsl(24 10% 40%);
+
+  --accent: hsl(35 80% 50%);
+  --accent-foreground: hsl(24 10% 10%);
+
+  --destructive: hsl(0 84.2% 60.2%);
+  --destructive-foreground: hsl(0 0% 98%);
+
+  --border: hsl(30 15% 85%);
+  --input: hsl(30 15% 85%);
+  --ring: hsl(24 60% 35%);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+}
