@@ -11,6 +11,7 @@ type RequestOptions = {
   body?: unknown
   headers?: Record<string, string>
   anonymous?: boolean
+  meta?: boolean
 }
 
 async function parseJsonSafe(res: Response): Promise<unknown | null> {
@@ -30,7 +31,13 @@ export async function request<T>(
   path: string,
   options: RequestOptions = {},
 ): Promise<T> {
-  const { method = 'GET', body, headers = {}, anonymous = false } = options
+  const {
+    method = 'GET',
+    body,
+    headers = {},
+    anonymous = false,
+    meta = false,
+  } = options
 
   const token = anonymous ? null : getToken()
 
@@ -72,6 +79,8 @@ export async function request<T>(
           details: maybeError?.details,
         } satisfies AppError
       }
+
+      if (meta) return payload as T
 
       return payload?.data as T
     }
