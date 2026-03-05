@@ -33,7 +33,9 @@ export function BookActions({
 
   const queryClient = useQueryClient()
 
-  const marks = {
+  type Actions = 'isRead' | 'inWishlist'
+
+  const marks: Record<Actions, boolean> = {
     isRead,
     inWishlist,
   }
@@ -63,16 +65,16 @@ export function BookActions({
     },
   ] as const
 
-  type Actions = 'isRead' | 'inWishlist'
-
   function handleMark(id: Actions, isActive: boolean) {
     if (id === 'isRead') {
+      console.log('carregou isRead', marks[id], isActive)
       isActive
         ? removeBookAsRead.mutateAsync({ bookId })
         : addBookAsRead.mutateAsync({ bookId })
     }
 
     if (id === 'inWishlist') {
+      console.log('carregou inWishlist')
       isActive
         ? removeBookFromWishlist.mutate({ bookId })
         : addBookToWishlist.mutate({ bookId })
@@ -82,7 +84,7 @@ export function BookActions({
   return (
     <TooltipProvider>
       {actions.map(({ id, mark, unmark }) => (
-        <Tooltip key={id}>
+        <Tooltip key={`${bookId}-${id}-${marks[id]}`}>
           <TooltipTrigger asChild>
             <Button
               disabled={!!queryClient.isMutating()}
@@ -90,11 +92,12 @@ export function BookActions({
               size="icon"
               variant={marks[id] ? 'default' : 'secondary'}
             >
-              {marks[id] ? (
-                <i className={cn('text-base pi', unmark.trigger)} />
-              ) : (
-                <i className={cn('text-base pi', mark.trigger)} />
-              )}
+              <i
+                className={cn(
+                  'text-base pi',
+                  marks[id] ? unmark.trigger : mark.trigger,
+                )}
+              />
             </Button>
           </TooltipTrigger>
           <TooltipContent>
