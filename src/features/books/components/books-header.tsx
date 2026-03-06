@@ -51,6 +51,7 @@ export function BooksHeader({
 
           {user?.role === 'AUTHOR' && (
             <DialogAddBook
+              authorId={user.id}
               isDialogOpen={isDialogOpen}
               setIsDialogOpen={setIsDialogOpen}
             />

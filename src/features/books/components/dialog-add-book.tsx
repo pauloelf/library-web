@@ -18,13 +18,15 @@ import { addBookInputSchema } from '../schemas/add-book-schema'
 type DialogAddBookProps = {
   setIsDialogOpen: (value: boolean) => void
   isDialogOpen: boolean
+  authorId: string
 }
 
 export function DialogAddBook({
   isDialogOpen,
   setIsDialogOpen,
+  authorId,
 }: DialogAddBookProps) {
-  const { data, isLoading } = useListMyBooks()
+  const { data, isLoading } = useListMyBooks(authorId)
   const addBook = useAddBook()
 
   const form = useForm({

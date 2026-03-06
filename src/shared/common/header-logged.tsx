@@ -26,7 +26,7 @@ export function HeaderLogged() {
           <Link tabIndex={-1} to="/books">
             <Button variant="ghost">Livros</Button>
           </Link>
-          <Link tabIndex={-1} to="/">
+          <Link tabIndex={-1} to="/account">
             <Button variant="secondary">
               <i className="text-base pi pi-user" />
               {user.name}

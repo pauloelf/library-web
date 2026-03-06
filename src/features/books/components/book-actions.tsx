@@ -1,5 +1,6 @@
 import { useQueryClient } from '@tanstack/react-query'
 import type { Me } from '@/features/account/schemas/me-schema'
+import type { Actions } from '@/shared/schemas/book-schema'
 import { Button } from '@/shared/ui/button'
 import {
   Tooltip,
@@ -18,6 +19,7 @@ type BookActionsProps = {
   bookId: string
   isRead: boolean
   inWishlist: boolean
+  actionsList: Array<Actions>
 }
 
 export function BookActions({
@@ -25,6 +27,7 @@ export function BookActions({
   bookId,
   inWishlist,
   isRead,
+  actionsList = ['inWishlist', 'isRead'],
 }: BookActionsProps) {
   const addBookToWishlist = useAddBookToWishlist(user?.id)
   const removeBookFromWishlist = useRemoveBookFromWishlist(user?.id)
@@ -32,8 +35,6 @@ export function BookActions({
   const removeBookAsRead = useRemoveBookAsRead(user?.id)
 
   const queryClient = useQueryClient()
-
-  type Actions = 'isRead' | 'inWishlist'
 
   const marks: Record<Actions, boolean> = {
     isRead,
@@ -67,14 +68,12 @@ export function BookActions({
 
   function handleMark(id: Actions, isActive: boolean) {
     if (id === 'isRead') {
-      console.log('carregou isRead', marks[id], isActive)
       isActive
         ? removeBookAsRead.mutateAsync({ bookId })
         : addBookAsRead.mutateAsync({ bookId })
     }
 
     if (id === 'inWishlist') {
-      console.log('carregou inWishlist')
       isActive
         ? removeBookFromWishlist.mutate({ bookId })
         : addBookToWishlist.mutate({ bookId })
@@ -83,28 +82,32 @@ export function BookActions({
 
   return (
     <TooltipProvider>
-      {actions.map(({ id, mark, unmark }) => (
-        <Tooltip key={`${bookId}-${id}-${marks[id]}`}>
-          <TooltipTrigger asChild>
-            <Button
-              disabled={!!queryClient.isMutating()}
-              onClick={() => handleMark(id, marks[id])}
-              size="icon"
-              variant={marks[id] ? 'default' : 'secondary'}
-            >
-              <i
-                className={cn(
-                  'text-base pi',
-                  marks[id] ? unmark.trigger : mark.trigger,
-                )}
-              />
-            </Button>
-          </TooltipTrigger>
-          <TooltipContent>
-            {marks[id] ? unmark.content : mark.content}
-          </TooltipContent>
-        </Tooltip>
-      ))}
+      {actions.map(({ id, mark, unmark }) => {
+        if (!actionsList.includes(id)) return null
+
+        return (
+          <Tooltip key={`${bookId}-${id}-${marks[id]}`}>
+            <TooltipTrigger asChild>
+              <Button
+                disabled={!!queryClient.isMutating()}
+                onClick={() => handleMark(id, marks[id])}
+                size="icon"
+                variant={marks[id] ? 'default' : 'secondary'}
+              >
+                <i
+                  className={cn(
+                    'text-base pi',
+                    marks[id] ? unmark.trigger : mark.trigger,
+                  )}
+                />
+              </Button>
+            </TooltipTrigger>
+            <TooltipContent>
+              {marks[id] ? unmark.content : mark.content}
+            </TooltipContent>
+          </Tooltip>
+        )
+      })}
     </TooltipProvider>
   )
 }
