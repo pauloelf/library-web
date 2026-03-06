@@ -48,6 +48,7 @@ export function BooksList({
         {filteredBooks.map((book) => {
           return (
             <BookCard
+              actionsList={['inWishlist', 'isRead']}
               book={book}
               inWishlist={!!wishlist?.filter((b) => b.id === book.id).length}
               isRead={!!reads?.filter((b) => b.id === book.id).length}
